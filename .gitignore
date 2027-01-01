@@ -12,7 +12,3 @@ build/
 .Spotlight-V100
 .Trashes
 
-# Node & Tauri legacy
-node_modules/
-dist/
-src-tauri/target/
