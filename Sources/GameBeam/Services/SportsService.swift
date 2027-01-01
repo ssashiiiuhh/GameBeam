@@ -273,7 +273,9 @@ public final class SportsService: ObservableObject, @unchecked Sendable {
     
     private func fetchESPN(sport: Sport, dates: String) async -> [Match] {
         let leaguePath = sport == .nfl ? "football/nfl" : "basketball/nba"
-        let urlStr = "https://site.api.espn.com/apis/site/v2/sports/\(leaguePath)/scoreboard?dates=\(dates)&limit=100"
+        // ESPN's scoreboard only honours a single-day `dates=YYYYMMDD`; a
+        // multi-day window must use `range=start-end` or it silently returns 0.
+        let urlStr = "https://site.api.espn.com/apis/site/v2/sports/\(leaguePath)/scoreboard?range=\(dates)&limit=100"
         guard let url = URL(string: urlStr) else { return [] }
         
         do {

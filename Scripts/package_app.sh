@@ -21,8 +21,8 @@ mkdir -p "$MACOS_DIR" "$RESOURCES_DIR"
 cp "${BUILD_DIR}/${APP_NAME}" "${MACOS_DIR}/${APP_NAME}"
 chmod +x "${MACOS_DIR}/${APP_NAME}"
 
-if [ -f "src-tauri/icons/icon.icns" ]; then
-    cp "src-tauri/icons/icon.icns" "${RESOURCES_DIR}/AppIcon.icns"
+if [ -f "Resources/AppIcon.icns" ]; then
+    cp "Resources/AppIcon.icns" "${RESOURCES_DIR}/AppIcon.icns"
 fi
 
 # Copy SPM resource bundles if present
